@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Source Glance</title>
+  <link rel="stylesheet" href="/src/card.css">
+</head>
+<body>
+  <section id="card" class="card" hidden>
+    <header id="header" class="header" data-tauri-drag-region>
+      <span id="icon" class="icon" aria-hidden="true" data-tauri-drag-region></span>
+      <h1 id="title" class="title" data-tauri-drag-region></h1>
+      <span id="count" class="count" data-tauri-drag-region></span>
+    </header>
+    <div id="body" class="body"></div>
+    <footer id="footer" class="footer"></footer>
+  </section>
+  <script type="module" src="/src/card.js"></script>
+</body>
+</html>
