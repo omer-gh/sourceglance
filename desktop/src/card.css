@@ -1,0 +1,135 @@
+/* A desktop card, drawn like the Ubuntu widgets (.sourceglance-widget in src/stylesheet.css):
+   GitHub's dark colours with a blue header, the same in light and dark mode. The window is
+   transparent, so the card has its own rounded box. */
+:root {
+  --card: rgb(22 27 34 / 0.9);
+  --edge: rgb(88 166 255 / 0.35);
+  --fg: #e6edf3;
+  --header: rgb(88 166 255 / 0.3);
+  --header-hover: rgb(88 166 255 / 0.42);
+  --row-hover: rgb(88 166 255 / 0.18);
+  --blue: #58a6ff;
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  color: var(--fg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 8px 12px;
+  background: var(--header);
+  border-radius: 13px 13px 0 0;
+  font-weight: bold;
+}
+
+.header:hover { background: var(--header-hover); }
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.count, .detail {
+  flex: none;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.icon.blank { background: none; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  width: 100%;
+  min-height: 26px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.row:hover, button.row:focus-visible {
+  background: var(--row-hover);
+  outline: none;
+}
+
+.row .text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.message {
+  margin: 0;
+  padding: 8px;
+  font-style: italic;
+  color: rgb(230 237 243 / 0.7);
+}
+
+.footer {
+  flex: none;
+  padding: 2px 14px 10px;
+  font-size: 11px;
+  color: rgb(230 237 243 / 0.55);
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Events between the windows (the main window, the popover and the desktop cards), and dragging the main window and the cards by their headers. The app's own commands are always allowed; no other core API, no shell, fs, http, opener or menu access from JavaScript.",
+  "windows": [
+    "main",
+    "popover",
+    "card-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:event:allow-emit",
+    "core:window:allow-start-dragging"
+  ]
+}
